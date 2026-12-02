@@ -1,20 +1,23 @@
 {
   "name": "opencode-plugin-openspec",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "An OpenCode plugin that integrates OpenSpec, providing a dedicated agent for planning and specifying software architecture.",
   "type": "module",
   "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "bun build ./src/index.ts --outfile ./dist/index.js --target node",
-    "watch": "bun build ./src/index.ts --outfile ./dist/index.js --target node --watch",
+    "build": "bun build ./src/index.ts --outfile ./dist/index.js --target node --external @opencode/plugin",
+    "watch": "bun build ./src/index.ts --outfile ./dist/index.js --target node --external @opencode/plugin --watch",
     "prepublishOnly": "bun run build"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Octane0411/opencode-plugin-openspec.git"
+    "url": "git+https://github.com/jones77/opencode-plugin-openspec.git"
   },
   "keywords": [
     "opencode",
@@ -27,12 +30,11 @@
   "author": "Octane0411",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/Octane0411/opencode-plugin-openspec/issues"
+    "url": "https://github.com/jones77/opencode-plugin-openspec/issues"
   },
-  "homepage": "https://github.com/Octane0411/opencode-plugin-openspec#readme",
-  "peerDependencies": {
-    "@opencode-ai/plugin": "^1.1.19",
-    "@opencode-ai/sdk": "^1.1.19"
+  "homepage": "https://github.com/jones77/opencode-plugin-openspec#readme",
+  "dependencies": {
+    "@opencode/plugin": "^2.4.3"
   },
   "devDependencies": {
     "bun-types": "latest",

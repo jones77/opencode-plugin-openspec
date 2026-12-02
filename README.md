@@ -2,6 +2,8 @@
 
 An OpenCode plugin that integrates OpenSpec, providing a dedicated agent for planning and specifying software architecture.
 
+> **Fork note:** This fork ports the plugin to the OpenCode V2 plugin API. It requires OpenCode v2 and `@opencode/plugin` 2.0.28 or newer. The upstream 0.1.x releases use the V1 plugin API and do not load in OpenCode V2.
+
 ## Motivation
 
 This plugin addresses the need for a dedicated planning mode in OpenCode.
@@ -28,80 +30,58 @@ When using OpenCode's standard "Build mode" to create or modify OpenSpec plannin
 
 ## Installation
 
-### For Humans
+Add the Git package to the global configuration:
 
-**Option 1: Let your agent do it (Recommended)**
-
-Copy and paste this prompt to your LLM agent (Claude Code, AmpCode, Cursor, etc.):
-
-```
-Install opencode-plugin-openspec by following the instructions here:
-https://raw.githubusercontent.com/Octane0411/opencode-plugin-openspec/main/README.md
+```sh
+opencode plugin add github:jones77/opencode-plugin-openspec
 ```
 
-**Option 2: Manual Installation**
+You can also add it to `opencode.jsonc` directly:
 
-Add the plugin package name to your `opencode.json` configuration file (usually located at `~/.config/opencode/opencode.json` or `.opencode/opencode.json`):
-
-```json
+```jsonc
 {
-  "plugin": [
-    "opencode-plugin-openspec"
-  ]
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["github:jones77/opencode-plugin-openspec"]
 }
 ```
 
-OpenCode will automatically download and install the plugin the next time it runs.
+For local development, point `plugins` at the repository directory:
 
-### For LLM Agents
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["/path/to/opencode-plugin-openspec"]
+}
+```
 
-If you are an AI agent tasked with setting up this plugin, follow these steps:
+Configured local paths must name a directory, not a single file.
 
-**IMPORTANT**: Do NOT run `npm install` or any terminal commands. You only need to edit the configuration file.
-
-1.  **Locate Configuration**: Find the user's OpenCode configuration file. It is typically at `~/.config/opencode/opencode.json` or `.opencode/opencode.json` in the workspace root.
-2.  **Read Configuration**: Read the content of the configuration file.
-3.  **Update Configuration**: Add `"opencode-plugin-openspec"` to the `plugin` array. If the `plugin` array does not exist, create it.
-    ```json
-    {
-      "plugin": [
-        "opencode-plugin-openspec"
-      ]
-    }
-    ```
-4.  **Verify**: Inform the user that the plugin has been added and will be installed on the next OpenCode run.
-
-    > **Note**: You do not need to run `npm install` or download the package manually. OpenCode will automatically fetch the plugin based on the configuration.
+To turn the plugin off, add `-opencode-plugin-openspec` to `plugins`.
 
 ## Usage
 
-1. Open an OpenSpec project in OpenCode.
-2. The plugin will automatically detect the project structure.
-3. Switch to the **OpenSpec Architect** agent (colored #FF6B6B) in the agent selector.
-4. Start planning your architecture! The agent will have access to modify your spec files while keeping your code safe.
+1. Open an OpenSpec project in OpenCode. The plugin detects `openspec/config.yaml` or `openspec/AGENTS.md`.
+2. Switch to the **OpenSpec Architect** agent (`openspec-plan`, color `#FF6B6B`) in the agent selector.
+3. Start planning your architecture. The agent can change spec files and keeps the rest of the code read-only.
+
+The agent is not added to projects without an OpenSpec directory.
 
 ## Development
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Octane0411/opencode-plugin-openspec.git
-   cd opencode-plugin-openspec
-   ```
+Install the dependencies and build the server entrypoint:
 
-2. Install dependencies:
-   ```bash
-   bun install
-   ```
+```sh
+bun install
+bun run build
+```
 
-3. Build the plugin:
-   ```bash
-   bun run build
-   ```
+The plugin source is in `src/`. The build writes `dist/index.js`, which is committed so Git installs work without a build step.
 
-4. Run watch mode for development:
-   ```bash
-   bun run watch
-   ```
+To type-check:
+
+```sh
+bun x tsc --noEmit
+```
 
 ## License
 

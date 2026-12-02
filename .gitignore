@@ -1,6 +1,8 @@
 node_modules
-dist
 .DS_Store
 *.tsbuildinfo
 opencode.json
 AGENTS.md
+# Commit the build output so Git installs work without a build step.
+!dist/
+!dist/index.js
