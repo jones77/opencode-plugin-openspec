@@ -30,31 +30,28 @@ When using OpenCode's standard "Build mode" to create or modify OpenSpec plannin
 
 ## Installation
 
-Add the Git package to the global configuration:
+Clone the repository and point the global `plugins` list at the clone:
+
+```sh
+git clone git@github.com:jones77/opencode-plugin-openspec.git ~/src/github/opencode-plugin-openspec
+```
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["/home/jones/src/github/opencode-plugin-openspec"]
+}
+```
+
+Configured local paths must name a directory, not a single file. The repository includes the built `dist/index.js`, so a clone works without a build step.
+
+You can also install the Git package:
 
 ```sh
 opencode plugin add github:jones77/opencode-plugin-openspec
 ```
 
-You can also add it to `opencode.jsonc` directly:
-
-```jsonc
-{
-  "$schema": "https://opencode.ai/config.json",
-  "plugins": ["github:jones77/opencode-plugin-openspec"]
-}
-```
-
-For local development, point `plugins` at the repository directory:
-
-```jsonc
-{
-  "$schema": "https://opencode.ai/config.json",
-  "plugins": ["/path/to/opencode-plugin-openspec"]
-}
-```
-
-Configured local paths must name a directory, not a single file.
+Git installs need a working `npm`. If `opencode plugin add` reports `git dep preparation failed`, use the local clone path above.
 
 To turn the plugin off, add `-opencode-plugin-openspec` to `plugins`.
 
